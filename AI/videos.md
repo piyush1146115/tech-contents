@@ -722,6 +722,15 @@ As you build more agent skills, they can quickly accumulate legacy issues:
     - Refine updates the harness from multiple trajectories
     - Long horizon performance is a curve
     - Direct messages coordinate recursive sessions
+    - yc QM agent: https://github.com/yc-software/qm
+        - Personal and shared scopes. People customize the agent to be theirs, and still work with it collaboratively in Slack channels and projects.
+        - Slack and web. The same identity and configuration carries between Slack and the web app.
+        - Admin control. Set org-level configuration, security and sharing postures. Choose which models are available.
+        -  Web apps. Spin up custom internal apps and publish them to the right people.
+        - Shared skills. Skills are scope-owned and shareable by grant, with admin-gated promotion to the whole org and skill packs imported from git repositories.
+        - Background work. Crons, watches, and inbound webhooks work while you're away.
+    - Prime Agent: https://github.com/PrimeIntellect-ai/prime-agent 
+
 
 - [How Ramp engineers work with AI agents at every step](https://www.youtube.com/watch?v=i4odXOmgMLw&t=26s)
     - Dynamic workflows
@@ -941,4 +950,22 @@ As you build more agent skills, they can quickly accumulate legacy issues:
     - No exponential lasts forever
     - Current LLMs are better vulnerability researchers than I am
     - Future LLMs will likely be better than any of us
+
+
+- [Why Agentic Systems Need Ontologies — Frank Coyle, UC Berkeley](https://www.youtube.com/watch?v=Sir59K8ZDPU&t=29s)
+    - "Nothing is a mistake. There is no win and no fall. There's only make"
+    - Two lineages
+        - Agent
+        - Ontology: the philosophy of beign- what exists, and how it's categorized. A formal spec of a shared conceptualization
+    - The convergance: neurosymbolic AI
+        - Agent: Probabilistic engine. Powerful but uncertain- reasons over a domain it only partly understands. It proposes
+        - Ontology: Formalized guardrails. Trustworthy but rigid- symbols and logic over a bounded domain. It permits
+        - Neurosymbolic: the probabilistic agent operating inside formalized guardrails
+    - The loop is where it breaks
+        - Unbounded iteration over a probabilistic engine- power without certainty
+        - But we don't need them to scale. Only to serve as guardrails for the probabilistic engine - a bounded set of rules around an unbounded loop
+    - The reasoner as a validation layer: The LLM emits candidate triples; a reasoner checks them against the ontology' violations are flagged, rejected or fed back for repair
     
+
+
+
