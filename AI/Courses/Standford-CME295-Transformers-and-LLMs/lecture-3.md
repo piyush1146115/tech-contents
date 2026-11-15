@@ -1,5 +1,14 @@
 # Lecture 3 - LLM Training
 
+Link: https://www.youtube.com/watch?v=S3bCDcJhz4s&list=PLakGfbKCei80&index=3
+
+## Recap of last episode
+
+- Training Compute Optimal Large Language Models
+- Scaling laws for Natural Language Models
+- Bigger models gets better performance
+- RoPE, RMSNorm, Pre-Norm, Sliding Window Attention (SWA)
+
 ## Contents
 
 - Pretraining
@@ -19,10 +28,15 @@
 
 ### Pretraining overview
 
+**Goal**: Learn pattern of language and code
+
 - Objective function: Predict next token
 - Pretraining is highly parallelizable via teacher forcing
 - Masked self attention allows the ability to do things in parallel
+- Masked self attention allows you to only attend to tokens that are before you and yourself
 - Making the loss less dependent on choice of tokenizer
+- We want the probability of the next token from LLM given the input. In formal fashion, you will use cross-entropy loss to do that
+- 
 - Cross entropy loss
 - Data mixtures, repetition has value
 - A lof of thought is put in the data mixture

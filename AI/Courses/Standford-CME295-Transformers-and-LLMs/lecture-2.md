@@ -19,8 +19,6 @@ Link: https://www.youtube.com/watch?v=GaIeu3npx04&list=PPSV&t=5s
 - Prompting and reasoning
 
 
-
-
 ## Transformer Architecture
 
 - Encoder + Decoder
@@ -77,7 +75,7 @@ Idea: Predict next token one at a time
 ## Scaling laws
 
 - In the early 2020s, there were a couple of papers that actually quantified how much better your model was getting as you were training it on more data, with more parameters, with more compute
-- `Scaling laws for natural language models`, Kaplans et el
+- Paper: `Scaling laws for natural language models`, Kaplans et el
 - Better performance with bigger models and more data
 - Bigger models are more token efficient. They need fewer tokens to perform better.
 - As you can imagine, the hardware is limited
@@ -204,13 +202,16 @@ SWA = Sliding window attentions
     - Group query attention (GQA)
     - Multi-Head Attention (MHA)
 
+Background: Attention has multiple heads, which are parallel attention computations that each look for different patterns. One head might track grammar, another which name a pronoun refers to. Each head needs its own query, key, and value vectors.
+
+The problem: memory during generation. When generating text, the model stores the keys and values of every previous token so it doesn’t recompute them each time. This storage is called the **KV cache**. With long contexts and many heads, it gets huge, often taking more memory than the model itself, and it becomes the main limit on speed and on how many users one GPU can serve.
 
 ### Different kinds of layer normalization
 
 - Post-Norm: Output= LayerNorm(x + SubLayer(x))
 - Post-Norm is normalizing after the operation
 - People nowadays normalize before the operation and use the Pre-Norm method more
-- Pre-Norm: Output = x + SubLayer(LayerNorm(x))
+- Pre-Norm: Output = x + SubLayer(LayerNorm(x)), Output = LayerNorm(x + SubLayer(x))
 
 ### Layer normalization
 
@@ -246,7 +247,7 @@ SWA = Sliding window attentions
 ### LLM determinism is hard
 
 - There is a concept of batch invariant. That is not respected in some cases
-- Blog: `Defending non-determinism in LLM inference`
+- Blog: `Defeating non-determinism in LLM inference`: https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/
 
 ### Constraining the output via guided decoding
 
