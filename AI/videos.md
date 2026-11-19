@@ -968,4 +968,31 @@ As you build more agent skills, they can quickly accumulate legacy issues:
     
 
 
+- [All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI](https://www.youtube.com/watch?v=O_zcc6Xl12g)
+    - Quality and quantity: everyone can be a coding machine
+    - Help agents wirte good code. Loop: (ageent writes good code -> agent verifies it -> issues found -> repeat)
+    - How do I trust my agents more: thee poteto pyramid
+        - Codebase (good api design, architecture, refactoring)
+        - Static analysis: (units, types, compilers, tests, ci)
+        - Verification: (formal, runtime)
+        - Prose (rules, skills, agents.md)
+        - human review
+    - Each copy of your code makes the next copy more likely
+    - You should read the code sometimes
+    - Directory structure is a form of context
+    - Stop agents from writing unsolicited markdown
+    - Quick fixes considered harmful
+    - Comments are liabilities. See `/no-comments` in pstack github.com/cursor/plugins
+    - Whenever you correct your agent: lint against it or categorically eliminate the problem
+    - Verification is the most important step
+    - Formal verification:
+        - TLA+: Model a state machine. Check that its rules hold. Model state machines and check that ll states are correctly handled
+        - Lean: Write proofs about code. Check every logical step. Check implementation for bugs
+        - See `create-formal-verification-skill` in pstack: github.com/cursor/plugins
+    - `/statechart` skill
+    - grok bot team merged 11k PRs in oct
+    - Don't automate a bad loop. Improve your loop before automating
+    
 
+
+         
