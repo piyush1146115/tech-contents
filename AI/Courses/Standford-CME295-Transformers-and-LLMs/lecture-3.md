@@ -174,5 +174,34 @@ Broadley-Terry formulation: Probability that Yi better than Yj. The probability 
  - Strategy: Teach model to explain its reasoning before answering (Chain of thought). Paper: `Chain-of-Thought Prompting Elicits Reasoning in Large Language Models`
  - Importance of thinking trace
     - Risks: proprietary thinking, jailbreaking, PII leakage, injection attacks
-    
+- A high quality reasoning chain can improve the quality of your model
 
+### Reasoning-based benchmarks
+
+Coding: Solve a coding problem, fix a bug
+
+### GRPO used for reasoning training
+
+- GRPO = Group Relative Policy Optimization
+- q -> policy model -> several responses -> reward model -> group computation
+- The objective is maximizing advantages where not deviating from the base model
+
+## Distillation
+
+- There is a problem with the approach so far. You are getting reward for the whole output at a time. Either the whole output is correct, or the whole output is incorrect
+- The second problem is that the methods we saw that had a token-level signal, they had the limitation of being based on sequences that were actually not produced by the model. We call such sequences off-policy.
+
+### Combining both worlds with on-policy distillation
+
+Idea: FIx the model behavior (student) with a stronger model's output (teacher)
+
+### On-policy self-distillation
+
+Idea: Use same model with result instead of a stronger teacher
+
+### Multi-reacher on-policy distillation
+
+- Idea: Leverage specialized teachers to transfer capabilities
+
+## Discussion
+- AI analytics/rankings: https://artificialanalysis.ai/agents/coding-agents#coding-agents-index 
