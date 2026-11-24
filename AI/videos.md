@@ -994,5 +994,25 @@ As you build more agent skills, they can quickly accumulate legacy issues:
     - Don't automate a bad loop. Improve your loop before automating
     
 
+- [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification/)
+    - NOT ALL TESTS ARE CREATED EQUAL: 3 TESTS WORTH INVESTING IN
+        - E2E tests
+        - Property tests: constraints that can’t break
+        - Differential tests: the old system is the oracle
+        - Verification means running the change
 
-         
+
+
+- [Building verification loops in Claude Code with skills](https://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skillshttps://claude.com/resources/articles/building-verification-loops-in-claude-code-with-skills)
+    -  In Claude Code, a verification loop is an iterative process where Claude checks and attempts to fix the work.
+    - A verification loop is a repeating cycle where an AI agent checks its own work — running tests, linters, or custom checks — and fixes what fails before moving on. In Claude Code, verification loops can be packaged as skills, so every session applies the same checks automatically instead of relying on a human to remember them.
+    - If you're struggling to articulate the verification check itself, ask Claude for best practices first and edit from there. Your version probably differs on a few specific points, and those differences are exactly what you want to capture.
+    - Make it a skill
+    - Match the check to where it runs
+
+- [Software engineering after code becomes cheap with Satya Nadella](https://youtu.be/0NE89Nzfk20?si=mqe_x_BctbaLnaBg)
+    - Private evals will matter more
+    - Owning Your AI Infrastructure (45:39)
+    - Independence and Freedom: Nadella discusses why enterprise organizations and developers must maintain sovereignty over their AI stack rather than being locked into a single provider's proprietary cloud
+    - Decoupling Context from Models: He emphasizes the importance of separating your "context" (organizational data, private code repositories, past interactions) from the underlying LLM . This ensures that even if you swap out the model (e.g., transitioning from one frontier model to another), your proprietary system memory, evaluation harnesses, and custom tools remain yours
+

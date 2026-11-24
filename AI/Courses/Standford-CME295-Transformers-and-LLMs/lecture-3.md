@@ -36,35 +36,40 @@ Link: https://www.youtube.com/watch?v=S3bCDcJhz4s&list=PLakGfbKCei80&index=3
 - Masked self attention allows you to only attend to tokens that are before you and yourself
 - Making the loss less dependent on choice of tokenizer
 - We want the probability of the next token from LLM given the input. In formal fashion, you will use cross-entropy loss to do that
-- 
-- Cross entropy loss
-- Data mixtures, repetition has value
-- A lof of thought is put in the data mixture
-- `Olmo 3` model architecture for Olmo
+- Cross entropy loss: we are trying to learn parameters theta such that the probability of our model seeing the training data is maximized
+- Making the loss less dependent on choice of tokenizer, Bits Per Byte (BPB)
+- Data mixtures (web-scrapped/crawl, github, stack overflow)
+- Repetition has value. Paper: `Scaling data-constrained language models`
+- A lof of thought is put in the data mixture. Paper: `Data Mixture as Regression for Language Model Pre-training`
+    - Train small-scale proxy models
+    - Fit a regression model using data mixture as source
+    - Simulate new data mixtures and predict Target
+    - Train a large-scale model on the best mixture 
+- `Olmo 3` model architecture example for data mixture and preparation 
 - Approx. trillions of tokens (example:  GLM-5 pretrained on ~30T tokens)
 
 
 ### Mid-training
 
-- **Goal**: Strengthen capabilities on targeted higher-quality data
+- **Goal**: Strengthen capabilities on targeted higher-quality data aligned with tasks
 
 - It aims in injecting knowledge in the tasks that are more aligned to your usecases
 - Secondly, training your model to see longer context inputs 
 - We pretrain typically for efficiency purposes
-- We pretrain based on sequence legths that are order of thousands of token
+- We pretrain based on sequence lengths that are order of thousands of token
 
-### Long context training
+#### Long context training
 
 Idea: Teach model to use information over longer distances
 
 - How?
-    - Extending RoPE. e.g. via Yet another RopE extension method (YaRN)
+    - Extending RoPE. e.g. via Yet another RopE extension method (YaRN). Paper : `YaRN: Efficient Context Window Extension of Large Language Models, Peng et al. 2023`
 - Curriculum leaning (4K, 32K, 128K, 1M)
 - Why this is hard?
     - Hard to get "good" long observations
-    - Dependent on serving system
+    - Dependent on serving system (vanilla self-attention is quadratic)
 
-## Supervised finetuning
+## Supervised finetuning (SFT)
 
 - Idea: Change the model behavior by tuning its weights
 
@@ -78,9 +83,96 @@ Strategy:
 - Goal: "Graduate" the model to being a helpful assistant
 
 - Objective function: Predict the next token given the input
-
 - Data mixtures: Can be both human-written and synthetic data
     - Assistant dialogs
     - Synthetic instructions
     - Maths, reasoning, code
     - Safety alignment
+
+#### Challenges of SFT
+
+- Very high quality data needed
+- Sensitive to prompt distribution
+- Generalization
+- Difficult to evaluate
+- Computationally expensive
+
+### Parameter efficient finetuning with LoRa
+
+- LoRA = Low-Rank Adaptation
+- Idea: Approximate matrix with product of two low-rank matrices
+- Probably you don't need to update all the weights of your model in order to behave in a certain way
+- So the idea is you take the learnable parameters that you have, which is typically as a matrix, and you decompose that as your pre-trained already-learned weights, W0, and then some tunable parameters.
+- The tunable parameters actually living in much lower-rank matrices. It slashes completely the number of parameters you need to train on. It's much more efficient. It also roughly leads to something similar performance. It's also great for saving storage
+- Discussion:
+    - Only a fraction of parameters need training, with similar performance
+    - Other methods include prefix tuning and adapters
+- Reading/Paper : `LoRA without Regret` Schulman et al, 2025
+
+
+## Preference tuning
+
+Context: Model may misbehave. Need to inject negative signals
+
+- Idea: Collect preference pairs and train the model on them
+- Easier to compare (e.g. A better than B) then generate (e.g. generate A from scratch)
+- Distribution is very important for SFT
+
+- However, model misbehaving can also be a good wake-up call to check SFT data quality
+
+### Preference data
+
+- Observation = (prompt x, prompt y)
+- For simplicity reason, people collect pairwise data
+
+### RLHF
+
+- RLHF = Reinforcement Learning from Human Feedback
+
+- Step 1 - Reward modeling: Distinguish good from bad
+    - Input (prompt x, response y)
+    - Output: quantitative score r(x, y)
+- Step 2: Reinforcement Learning: Align the model
+    - Input: Prompt x
+    - Output: response y
+
+- **Reinforcement learning**  based methods are pretty technical and mathematically involved
+
+### Step 1: Reward modeling
+
+Broadley-Terry formulation: Probability that Yi better than Yj. The probability of Yi being preferred over Yj is the sigmoid of the differences between the two rewards. 
+
+- Learn r based on pairwise preference data
+- Training: Learn r based on pairwise preference data
+- Data:
+    - O(10,000) observations
+    - label = human rating (which is where the "HF" from RLHF comes from)
+- Model:
+    - Pretrained LLM with classification head (instead of next token prediction)
+    - Encoder-only: BERT and the like via [CLS] projection
+
+### Step 2: Reinforcement learning
+
+ Idea: Change weights of LLM to penalize bad answers and promote good answers via Reinforcement Learning using the Reward model.
+
+ - Objective function optimizes for higher rewards without going too far from the base model
+ - Model: Initialized at SFT model
+ - Training: Change weights o policy (LLM) via objective function
+ - The weights of the reward model is fixed here
+
+ ### DPO = Direct Preference Optimization
+
+ - Rewrite the loss function in a supervised way
+ - No need to train a separate model
+ - Operates directly on preference data
+ - Similar to the Bradley-Terry formulation with a special kind of reward
+ - We are trying to increase the probability of the winning answer being generated by the probability of the model we are trying to tweak, be higher than the probability of the reference model
+
+ ## Reasoning
+
+ - Tentative definition: **Reasoning = Ability to solve a problem**
+ - Strategy: Teach model to explain its reasoning before answering (Chain of thought). Paper: `Chain-of-Thought Prompting Elicits Reasoning in Large Language Models`
+ - Importance of thinking trace
+    - Risks: proprietary thinking, jailbreaking, PII leakage, injection attacks
+    
+
