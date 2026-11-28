@@ -199,9 +199,92 @@ Idea: FIx the model behavior (student) with a stronger model's output (teacher)
 
 Idea: Use same model with result instead of a stronger teacher
 
-### Multi-reacher on-policy distillation
+- Use a model as a task, but you tell the answer to teacher model which is the same model. So that the teacher knows how to teach steer the task 
+
+### Multi-teacher on-policy distillation
 
 - Idea: Leverage specialized teachers to transfer capabilities
 
+- Stage 1: SFT
+- Stage 2: Domain-specialized training
+- Stage 3: MOPD
+- Paper: `Multi-teacher On-policy Distilation for Capability Integration in LLM Post-training` Ma et al
+
 ## Discussion
-- AI analytics/rankings: https://artificialanalysis.ai/agents/coding-agents#coding-agents-index 
+
+- AI analytics/rankings: https://artificialanalysis.ai/agents/coding-agents#coding-agents-index , it's an aggregator of benchmarks
+
+- End-to-end example
+
+### Pre-training data mix
+
+- General language: Fast heuristics done on top of the internet
+- Knowledge: "Common" facts naturally included. Long tail: use of classifiers
+- Paper: `GLM5: from Vibe coding to Agentic Engineering` GLM5 team 2026
+- Coding: Mainly GitHub, alongside other platforms
+- Special care for lower-resource programming languages
+- Reasoning:
+    - High quality books, papers
+    - Focus of maths and science
+
+### Phenomenon that we want to avoid: model collapse
+
+- Situation:
+    - First LLMs trained mostly on human-generated data
+    - Now: most content is AI-generated
+- Problem: Model collapse. Reasons:
+    - Probable events are over-estimated, Improbable events are under-estimated
+    - Dataset is finite sample: long tails not captured
+    - Model is not perfect: distribution shift
+    - Provider-specific oddities: "load bearing", "byte-identical", "zero in", etc
+- Common tricks:
+    - Use of heuristics and classification for filtering
+    - Quality bucketing
+
+### Pre-training visualization
+
+- Strategy: "Concatenate and chunk"
+
+### Mid-training
+
+- Objective: Scaling to longer context
+
+- Goals:
+    - Improve general long-context performance
+    - Tackle "needle-in-a-haystack" situations
+- Data sources:
+    - Coding tasks: issue/resolution + relevant file diffs
+    - Long-form: papers, books
+    - Synthetic: multi-turn dialogs, reasoning for maths/science competitions
+
+### Mid-training visualization
+
+- Strategy: "Best-fit packing"
+
+### Post-training: SFT
+
+- Goal: Turn next-token prediction into a helpful assistant
+
+- Data sources:
+    - General chat: Q&A, role-play, translation, other long-context interactions
+    - Reasoning: mathematical, programming, scientific reasoning
+    - Coding: general engineering, tool calling, coding agents
+- Highlights:
+    - Use of "think" tokens to let thee model reason before answering
+    - Curation filters 
+
+### Post-training: RL
+
+- Goal: Turn a helpful assistant into one that solves tasks reliably
+
+- Stages:
+    - Reasoning RL: maths, science, code and tool-integrated reasoning
+    - Agentic RL: software engineering, terminal tasks
+    - General RL: "foundational correctness", "emotional intelligence", "task-specific quality"
+
+### Combating "Catastrophic forgetting"
+
+- Situation: Optimization of distinct objective functions throughout RL.
+- Risk: Degradation of previously-acquired capabilities
+- Solution: On-policy distillation where the teacher is the model at previous checkpoints
+- Paper/blog: `Detecting and countering the misuse of AI: September 2026> Illicit distillation`, Anthropic
