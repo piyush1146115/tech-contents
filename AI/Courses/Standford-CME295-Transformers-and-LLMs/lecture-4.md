@@ -75,3 +75,19 @@
 - Gradients are noisy
 - No explicit token-level credit assignment
 - No constraint on magnitude of policy updates
+
+### PPO = Proximal Policy Optimization
+
+- Maximize advantages
+- Don't deviate too much
+- Model trained jointly with policy via regression head
+- Label = completion-level reward
+- Token-level
+- Paper `Proximal Policy Optimization Algorithm`
+- Model trained jointly with policy via regression head
+- PPO actually computes advantages (and not just rewards)
+- PPO prevents large updates
+    - 1st idea: Clip  ratio between new and old policy to prevent large updates
+    - 2nd idea: Penalize difference in policy distributions
+
+### KL divergence (discrete)
