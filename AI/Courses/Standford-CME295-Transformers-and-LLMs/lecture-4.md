@@ -78,12 +78,15 @@
 
 ### PPO = Proximal Policy Optimization
 
-- Maximize advantages
+- Maximize advantages. Use value function as baseline
+- Don't deviate too much from before. 
+    - Clipping between current policy and old
+    - KL penalty between policy and reference
 - Don't deviate too much
 - Model trained jointly with policy via regression head
 - Label = completion-level reward
 - Token-level
-- Paper `Proximal Policy Optimization Algorithm`
+- Paper `Proximal Policy Optimization Algorithm` - Schulman et al, 2017
 - Model trained jointly with policy via regression head
 - PPO actually computes advantages (and not just rewards)
 - PPO prevents large updates
@@ -91,3 +94,16 @@
     - 2nd idea: Penalize difference in policy distributions
 
 ### KL divergence (discrete)
+
+### GRPO = Group Relative Policy Optimization
+
+- Maximize advantages (but without needing a value function) + Don't deviate too much from before
+- Compute advantages with group average
+- No explicit token-level credit assignment
+- No constraint on magnitude of policy updates - Use clipping and/or KL penalty
+
+### Increasing output length phenomenon
+
+- Observation: Response length keeps on increasing with RL training
+- Paper `An Open-Source LLM Reinforcement Learning System at Scale`, Yu et al. 2025
+- 
